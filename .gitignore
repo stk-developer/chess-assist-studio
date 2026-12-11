@@ -1,0 +1,33 @@
+# made by stk developer
+
+# Machine-specific settings, calibration captures, downloaded engines and logs.
+/config.json
+/profiles/
+/engines/
+/logs/
+
+# Keep verification docs and curated, branded previews; other captures stay local.
+/outputs/*
+!/outputs/*.md
+!/outputs/studio-preview.png
+!/outputs/studio-animation.gif
+!/outputs/studio-compact.png
+!/outputs/mini-preview.png
+!/outputs/studio-calibration.png
+!/outputs/studio-styles.png
+!/outputs/studio-appearance.png
+!/outputs/studio-settings.png
+
+# Python bytecode, local environments and tool caches.
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local environment values; example templates remain shareable.
+.env
+.env.*
+!.env.example
