@@ -1,4 +1,6 @@
 # made by stk developer
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 stk developer. Attribution terms: see NOTICE.
 """Render the real Studio UI with a labeled, synthetic chess position.
 
 Run: python -m chessbot.design_preview. No live capture, engine or mouse input.

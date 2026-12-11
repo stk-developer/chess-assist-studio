@@ -1,4 +1,6 @@
 # made by stk developer
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 stk developer. Attribution terms: see NOTICE.
 """Deterministic tracker regressions; no engine, vision, mouse, or GUI access.
 
 Recovery tests freeze the clock so ordinary results do not depend on machine

@@ -5,6 +5,32 @@
 Uygulama geliştirici kredisi: **stk developer**. Stockfish motoru, Stockfish
 geliştiricilerinin ayrı projesidir; ayrıntılar için [AUTHORS.md](AUTHORS.md).
 
+## Windows EXE indir
+
+Python kurmadan çalıştırmak için **[GitHub Releases](https://github.com/stk-developer/chess-assist-studio/releases/latest)**
+sayfasından `Chess-Assist-Studio-v1.0.0-windows-x64.zip` dosyasını indir.
+ZIP'in **tamamını çıkar**, ardından `ChessAssistStudio.exe` dosyasını aç.
+Yanındaki `_internal` klasörünü koru; uygulamanın Qt/Python dosyaları oradadır.
+Windows 10/11 **64-bit** gerekir. İlk motor indirmesi için internet gerekir;
+Stockfish motoru uygulama ZIP'ine dahil değildir.
+
+EXE ayarları ve kalibrasyonları `%LOCALAPPDATA%\ChessAssistStudio` altında
+saklanır; uygulama dosyalarını güncellemek bunları silmez. Arayüz İngilizce
+açılır; **Settings → Interface language** üzerinden altı dil seçilebilir.
+Kaynak kodundan çalıştırma ve derleme yönergeleri aşağıda ve [BUILDING.md](BUILDING.md).
+
+## Lisans ve kredi
+
+**Copyright (C) 2026 stk developer · made by stk developer**
+
+Uygulama kodunu kullanabilir, değiştirebilir, ticari amaçlarla kullanabilir ve
+yeniden dağıtabilirsin: lisans **GNU GPL version 3 only (GPL-3.0-only)**.
+Dağıtımda lisans/telif bildirimlerini ve **made by stk developer** kredisini
+koru; değiştirilmiş sürümlerini GPL koşullarıyla, karşılık gelen kaynak koduyla
+birlikte paylaş. Krediyi koruma şartı GPL v3 bölüm 7(b) kapsamında [NOTICE](NOTICE)
+dosyasında, lisansın tam metni [LICENSE](LICENSE) dosyasında yer alır.
+Bağımlılıkların lisansları kendilerine aittir. Uygulama garanti verilmeden sunulur.
+
 **made by stk developer** imzası pencere başlığında, bütün Studio sayfalarında,
 mini panelde, hamle oku balonunda, kalibrasyonda, iletişim kutularında,
 konsol araçlarında ve kaynak dosyalarının başında görünür.
@@ -342,6 +368,10 @@ chess_assist/
   run.bat / setup.bat
   requirements.txt
   AUTHORS.md              uygulama ve Stockfish geliştirici kredileri
+  LICENSE / NOTICE        GPL v3 ve geliştirici kredisi şartı
+  BUILDING.md             Windows EXE derleme ve doğrulama yönergeleri
+  requirements-build.txt  kesin sürümleriyle Windows derleme bağımlılıkları
+  build_windows.bat       EXE ve lisans/kaynak arşivi oluşturucu
   .gitignore              yerel ayarlar ve üretilen dosyalar için Git kuralları
   config.json             çalışma ayarları (otomatik yazılır)
   chessbot/
@@ -366,6 +396,11 @@ chess_assist/
   profiles/               kalibrasyon profilleri
   logs/                   run.log + debug görüntüleri
 ```
+
+Kaynak kodundan çalıştırma yukarıdaki proje klasörlerini kullanır. Paketlenmiş
+EXE'de `config.json`, `profiles/`, `engines/` ve `logs/`,
+`%LOCALAPPDATA%\ChessAssistStudio` altındadır. `CHESS_ASSIST_DATA_DIR` ortam
+değişkeni her iki çalıştırma biçiminde ayrı bir veri klasörü seçebilir.
 
 ## 7. Kendi kendini test
 

@@ -1,4 +1,6 @@
 # made by stk developer
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 stk developer. Attribution terms: see NOTICE.
 """Worker regressions with synthetic frames and a fake mouse; no desktop access."""
 from __future__ import annotations
 

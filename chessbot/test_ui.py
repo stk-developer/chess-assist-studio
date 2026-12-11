@@ -1,4 +1,6 @@
 # made by stk developer
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 stk developer. Attribution terms: see NOTICE.
 """Qt/Windows regressions. Run: python -m chessbot.test_ui (no mouse input)."""
 from __future__ import annotations
 
@@ -497,6 +499,9 @@ raise SystemExit(main.main())
 
     def test_positive_autoplay_toggle_is_live_shared_and_does_not_reenable_on_start(self):
         w = self.window
+        # A mock session needs a selected mock profile, including on a fresh install.
+        w.profile_combo.addItem("synthetic", "synthetic")
+        w.profile_combo.setCurrentIndex(w.profile_combo.findData("synthetic"))
         w.suggest_only.setChecked(True)
         self.assertTrue(w.settings.suggest_only)
         self.assertFalse(w.autoplay_check.isChecked())

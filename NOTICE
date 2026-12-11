@@ -1,0 +1,26 @@
+Chess Assist Studio
+Copyright (C) 2026 stk developer
+made by stk developer
+
+This application is licensed under the GNU General Public License, version 3
+only. The full license is in LICENSE.
+
+Author attribution -- additional term under GNU GPL version 3, section 7(b):
+When conveying copies or modified versions of the material copyrighted by
+stk developer, preserve the copyright notice above and the author attribution
+"made by stk developer" in the source's legal notices. Interactive versions
+must also preserve this reasonable author attribution in a readily accessible
+credits, About, Settings, or equivalent legal-notices display. A different
+display layout is permitted. Do not imply that stk developer authored your
+modifications or endorses your version; identify your changes as required by
+the GNU GPL.
+
+Use, study, modification, commercial use and redistribution are permitted
+under the GNU GPL. Conveying a covered modified application also requires
+providing its corresponding source under the GNU GPL. There is no warranty.
+
+This attribution term covers stk developer's material only. Dependencies
+remain copyrighted by their respective authors under their own licenses.
+See AUTHORS.md and the release's THIRD_PARTY_NOTICES.md and licenses/ folder.
+Stockfish is a separate project by the Stockfish developers; its engine is
+not bundled with this Windows application package.

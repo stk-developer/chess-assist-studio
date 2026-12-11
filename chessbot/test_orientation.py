@@ -1,4 +1,6 @@
 # made by stk developer
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 stk developer. Attribution terms: see NOTICE.
 """Orientation regressions using real classification and deterministic images.
 
 No screen capture, mouse, Qt application, engine, or existing profile is used.

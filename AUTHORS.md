@@ -22,5 +22,19 @@ projesine başvurulur. Uygulamadaki geliştirici kredisi motorun sahipliğini
 değiştirmez. Diğer üçüncü taraf bağımlılıkların kredileri ve lisansları da
 ilgili projelerine aittir.
 
-Bu dosya geliştirici kredilerini belirtir; uygulama için bir lisans tanımlamaz
-ve ek kullanım kısıtlaması getirmez.
+## Lisans ve yeniden kullanım
+
+Chess Assist Studio uygulama kodu **GNU GPL version 3 only (GPL-3.0-only)**
+ile lisanslanmıştır; tam metin [LICENSE](LICENSE) dosyasındadır. Kullanım,
+değiştirme, ticari kullanım ve yeniden dağıtım GPL koşullarıyla serbesttir.
+
+[NOTICE](NOTICE), GPL v3 bölüm 7(b) kapsamında makul geliştirici kredisi
+şartını belirtir: **made by stk developer** ifadesi dağıtılan kaynakların
+yasal bildirimlerinde ve etkileşimli sürümlerin erişilebilir kredi/lisans
+alanında korunur. Başka katkıcıların kredileri eklenebilir; değişiklikler
+stk developer tarafından yapılmış veya onaylanmış gibi gösterilmez.
+
+Üçüncü taraf kod ve motorlar kendi lisanslarını korur. Windows paketindeki
+`THIRD_PARTY_NOTICES.md`, `BUILD-INFO.json` ve `licenses/` klasörü bağımlılıkların
+sürümlerini, lisanslarını ve kaynak arşivlerini gösterir. Windows Release
+paketi Stockfish motor dosyası içermez; motor resmî kaynaktan ayrıca indirilir.

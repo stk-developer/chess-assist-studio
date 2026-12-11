@@ -1,18 +1,35 @@
 # made by stk developer
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 stk developer. Attribution terms: see NOTICE.
 from __future__ import annotations
 
 import json
 import os
+import sys
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
 from .i18n import normalize_language
 
 ROOT = Path(__file__).resolve().parents[1]
-CONFIG_PATH = ROOT / "config.json"
-PROFILES_DIR = ROOT / "profiles"
-ENGINES_DIR = ROOT / "engines"
-LOGS_DIR = ROOT / "logs"
+
+
+def runtime_data_root() -> Path:
+    """Keep EXE preferences outside PyInstaller's bundled, replaceable files."""
+    override = os.environ.get("CHESS_ASSIST_DATA_DIR")
+    if override:
+        return Path(override).expanduser().resolve()
+    if getattr(sys, "frozen", False):
+        base = Path(os.environ.get("LOCALAPPDATA") or Path.home() / "AppData" / "Local")
+        return base / "ChessAssistStudio"
+    return ROOT
+
+
+DATA_ROOT = runtime_data_root()
+CONFIG_PATH = DATA_ROOT / "config.json"
+PROFILES_DIR = DATA_ROOT / "profiles"
+ENGINES_DIR = DATA_ROOT / "engines"
+LOGS_DIR = DATA_ROOT / "logs"
 
 for _d in (PROFILES_DIR, ENGINES_DIR, LOGS_DIR):
     _d.mkdir(parents=True, exist_ok=True)

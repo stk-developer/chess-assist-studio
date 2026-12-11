@@ -1,4 +1,6 @@
 # made by stk developer
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 stk developer. Attribution terms: see NOTICE.
 """Isolated view tests: python -m chessbot.test_mini (uses Qt offscreen)."""
 from __future__ import annotations
 

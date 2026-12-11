@@ -27,6 +27,11 @@ venv/
 .mypy_cache/
 .ruff_cache/
 
+# Windows release builds and isolated packaging environments.
+/build/
+/dist/
+/.build-venv/
+
 # Local environment values; example templates remain shareable.
 .env
 .env.*

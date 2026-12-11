@@ -1,4 +1,6 @@
 # made by stk developer
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 stk developer. Attribution terms: see NOTICE.
 """Translate display text from the worker without changing its protocol.
 
 Keep the original worker string and call ``localize`` again on language changes.

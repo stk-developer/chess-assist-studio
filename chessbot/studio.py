@@ -1,4 +1,6 @@
 # made by stk developer
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 stk developer. Attribution terms: see NOTICE.
 """Studio layout. Controls bind to the existing MainWindow controller."""
 from __future__ import annotations
 
@@ -72,7 +74,7 @@ def card(title: str = "", subtitle: str = "", name="card", **subtitle_values):
     layout.setContentsMargins(20, 18, 20, 18)
     layout.setSpacing(12)
     if title:
-        layout.addWidget(label(title, "heading"))
+        layout.addWidget(label(title, "heading", wrap=True))
     if subtitle:
         layout.addWidget(label(subtitle, "muted", wrap=True, **subtitle_values))
     return widget, layout
@@ -396,7 +398,7 @@ def build_studio(w) -> None:
         row.addWidget(badge, 0, Qt.AlignmentFlag.AlignTop)
         text_layout = QVBoxLayout()
         text_layout.setSpacing(4)
-        text_layout.addWidget(label(title, "heading"))
+        text_layout.addWidget(label(title, "heading", wrap=True))
         text_layout.addWidget(label(text, "muted", wrap=True))
         row.addLayout(text_layout, 1)
         steps.addLayout(row)
@@ -585,6 +587,24 @@ def build_studio(w) -> None:
     settings_credit = label(CREDIT, "small", translate=False)
     settings_credit.setAccessibleName(CREDIT)
     developer_layout.addWidget(settings_credit)
+    license_notice = label(
+        '© 2026 stk developer · <a href="https://github.com/stk-developer/'
+        'chess-assist-studio/blob/main/LICENSE">GNU GPL v3</a>',
+        "small", wrap=True, translate=False,
+    )
+    license_notice.setTextFormat(Qt.TextFormat.RichText)
+    license_notice.setOpenExternalLinks(True)
+    developer_layout.addWidget(license_notice)
+    developer_layout.addWidget(label("Yeniden dağıtıma izin verilir; garanti yoktur.",
+                                     "small", wrap=True))
+    source_link = label(
+        '<a href="https://github.com/stk-developer/chess-assist-studio">'
+        'github.com/stk-developer/chess-assist-studio</a>',
+        "small", wrap=True, translate=False,
+    )
+    source_link.setTextFormat(Qt.TextFormat.RichText)
+    source_link.setOpenExternalLinks(True)
+    developer_layout.addWidget(source_link)
     settings_page.addWidget(developer_card)
     settings_page.addStretch(1)
 
