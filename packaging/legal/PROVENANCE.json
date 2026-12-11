@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "description": "Hash-pinned supplementary legal inputs; upstream notices are unmodified unless an excerpt or authored notice is explicitly identified.",
+  "evidence": {
+    "pygetwindow-0.0.9": {
+      "source": "https://pypi.org/pypi/PyGetWindow/0.0.9/json",
+      "sdist_sha256": "17894355e7d2b305cd832d717708384017c1698a90ce24f6f7fbf0242dd0a688",
+      "matching_commit": "be242794b08e0d30b27502610c97c8a1640b4e20",
+      "verification": "The sdist setup.py and src/pygetwindow/__init__.py match this release commit's Git blob hashes after CRLF-to-LF normalization.",
+      "setup_py_git_blob": "5933d4430b0e71deaa2fddfa0bd37a85e66c33f2",
+      "init_py_git_blob": "ad952dc0a0a13b243184246507e1c3976d6500a2",
+      "license_git_blob": "ccfe6209a3bcabbb78c873796448077a829c51bd",
+      "upstream_quirk": "The original BSD text says PyAutoGUI in its nonendorsement clause; this wording is preserved verbatim."
+    },
+    "mouseinfo-0.1.3": {
+      "source": "https://pypi.org/pypi/MouseInfo/0.1.3/json",
+      "sdist_sha256": "2c62fb8885062b8e520a3cce0a297c657adcc08c60952eb05bc8256ef6f7f6e7",
+      "license_evidence": "Installed/release metadata License: GPLv3+; classifier GNU General Public License v3 or later (GPLv3+).",
+      "author_evidence": "mouseinfo/__init__.py starts with: # MouseInfo by Al Sweigart al@inventwithpython.com",
+      "notice_kind": "Authored factual attribution; the complete GPLv3 text is copied from the project's LICENSE."
+    },
+    "pillow-13.0.0": {
+      "source": "Installed wheel pillow-13.0.0.dist-info/licenses/LICENSE",
+      "preservation": "The entire installed license directory is copied as bytes, including its consolidated native dependency licenses."
+    },
+    "openssl-3.0.15": {
+      "binary": "CPython 3.13.0 DLLs/libssl-3.dll and libcrypto-3.dll",
+      "version_evidence": "Both PE ProductVersion fields report 3.0.15."
+    },
+    "openssl-4.0.3": {
+      "binary": "cryptography/hazmat/bindings/_rust.pyd",
+      "version_evidence": "Bundled binary contains OpenSSL 4.0.3 29 Sep 2026."
+    },
+    "compiler-runtimes": {
+      "toolchain": "llvm-mingw-20261202-ucrt-x86_64",
+      "llvm_version": "23.1.7",
+      "llvm_commit": "6532c21545b74e8dbc62183785d397da73e2442e",
+      "mingw_version": "15.0.0alpha",
+      "mingw_commit": "44440eafbd82db5accf0d0adb7ae07caf405a816",
+      "toolchain_release": "https://github.com/mstorsjo/llvm-mingw/releases/tag/20261202"
+    },
+    "rebuilt-opencv": {
+      "source": "opencv_python-5.1.0.95/opencv from the cached source distribution",
+      "selection": "core, imgproc, imgcodecs, python3, geometry, flann; bundled HarfBuzz, PNG, zlib, libjpeg-turbo; default embedded Rubik font",
+      "notice_kind": "Authored scope description for the supplied custom build configuration. Authentic source notices and their hashes are collected separately."
+    }
+  },
+  "files": [
+    {
+      "input": "pygetwindow-0.0.9/LICENSE.txt",
+      "destination": "licenses/pygetwindow-0.0.9/LICENSE.txt",
+      "sha256": "f8c2193c7e92df1a8335548a69653fa56b0ea3536586d93932f8c79c206df9fd",
+      "upstream": "https://raw.githubusercontent.com/asweigart/PyGetWindow/be242794b08e0d30b27502610c97c8a1640b4e20/LICENSE.txt"
+    },
+    {
+      "input": "expat-2.6.3/COPYING",
+      "destination": "licenses/expat-2.6.3/COPYING",
+      "sha256": "122f2c27000472a201d337b9b31f7eb2b52d091b02857061a8880371612d9534",
+      "upstream": "https://raw.githubusercontent.com/python/cpython/v3.13.0/Modules/expat/COPYING",
+      "also_verified_identical": "https://raw.githubusercontent.com/libexpat/libexpat/R_2_6_3/expat/COPYING"
+    },
+    {
+      "input": "mouseinfo-0.1.3/NOTICE.txt",
+      "destination": "licenses/mouseinfo-0.1.3/NOTICE.txt",
+      "sha256": "0aaebc5fe7d3f3fd7f54446f759ac540577e25bf8a9cd30ecdb92d6f1e1f877f",
+      "kind": "authored-attribution",
+      "evidence": "mouseinfo-0.1.3"
+    },
+    {
+      "input": "openssl/LICENSE.txt",
+      "destination": "licenses/openssl-3.0.15/LICENSE.txt",
+      "sha256": "7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a",
+      "upstream": "https://raw.githubusercontent.com/openssl/openssl/openssl-3.0.15/LICENSE.txt"
+    },
+    {
+      "input": "openssl/LICENSE.txt",
+      "destination": "licenses/openssl-4.0.3/LICENSE.txt",
+      "sha256": "7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a",
+      "upstream": "https://raw.githubusercontent.com/openssl/openssl/openssl-4.0.3/LICENSE.txt"
+    },
+    {
+      "input": "openssl-3.0.15/AUTHORS.md",
+      "destination": "licenses/openssl-3.0.15/AUTHORS.md",
+      "sha256": "5076ca441daef7fb35e904c2ac070880c7b3d58300a5a6aecac41e8f525f4412",
+      "upstream": "https://raw.githubusercontent.com/openssl/openssl/openssl-3.0.15/AUTHORS.md"
+    },
+    {
+      "input": "openssl-4.0.3/AUTHORS.md",
+      "destination": "licenses/openssl-4.0.3/AUTHORS.md",
+      "sha256": "b9f638dfc06b59c2d3b808186c3b30f713805a5db390f5b77b1703ac58acb83e",
+      "upstream": "https://raw.githubusercontent.com/openssl/openssl/openssl-4.0.3/AUTHORS.md"
+    },
+    {
+      "input": "openssl-3.0.15/COPYRIGHT.txt",
+      "destination": "licenses/openssl-3.0.15/COPYRIGHT.txt",
+      "sha256": "3cf6c306c0200d92156fd182eafcef6634a5c9203ddb545ecd07657f4fd5d978",
+      "upstream": "https://raw.githubusercontent.com/openssl/openssl/openssl-3.0.15/README.md",
+      "excerpt": "Complete Copyright section, through All rights reserved."
+    },
+    {
+      "input": "openssl-4.0.3/COPYRIGHT.txt",
+      "destination": "licenses/openssl-4.0.3/COPYRIGHT.txt",
+      "sha256": "38e69b1d86145e31e1a67d9d5a438c2d7ecf7a34df41e7b840ba61651c9f7b89",
+      "upstream": "https://raw.githubusercontent.com/openssl/openssl/openssl-4.0.3/README.md",
+      "excerpt": "Complete Copyright section, through All rights reserved."
+    },
+    {
+      "input": "opencv-python-5.1.0.95/REBUILT-NOTICE.txt",
+      "destination": "licenses/opencv-python-5.1.0.95/REBUILT-NOTICE.txt",
+      "sha256": "a8946fde2605a9770c6b7a767cede8008dc17caea0fb4abcc08adf0ae2a37447",
+      "kind": "authored-build-scope",
+      "evidence": "rebuilt-opencv"
+    },
+    {
+      "input": "compiler-runtimes/llvm-23.1.7/LICENSE.TXT",
+      "destination": "licenses/compiler-runtimes/llvm-23.1.7/LICENSE.TXT",
+      "sha256": "8d85c1057d742e597985c7d4e6320b015a9139385cff4cbae06ffc0ebe89afee",
+      "copied_from": "llvm-mingw-20261202-ucrt-x86_64/LICENSE.TXT",
+      "evidence": "compiler-runtimes"
+    },
+    {
+      "input": "compiler-runtimes/llvm-23.1.7/libcxx/LICENSE.TXT",
+      "destination": "licenses/compiler-runtimes/llvm-23.1.7/libcxx/LICENSE.TXT",
+      "sha256": "539dd7aed86e8a4f12cbdd0e6c50c189c7d74847e4fecc64ce2c6ee3a01da38b",
+      "upstream": "https://raw.githubusercontent.com/llvm/llvm-project/6532c21545b74e8dbc62183785d397da73e2442e/libcxx/LICENSE.TXT"
+    },
+    {
+      "input": "compiler-runtimes/llvm-23.1.7/libcxxabi/LICENSE.TXT",
+      "destination": "licenses/compiler-runtimes/llvm-23.1.7/libcxxabi/LICENSE.TXT",
+      "sha256": "e2b35be49f7284a45b7baca8fc7b3ab7440e7902392b2528a457816b5bb2a15c",
+      "upstream": "https://raw.githubusercontent.com/llvm/llvm-project/6532c21545b74e8dbc62183785d397da73e2442e/libcxxabi/LICENSE.TXT"
+    },
+    {
+      "input": "compiler-runtimes/llvm-23.1.7/libunwind/LICENSE.TXT",
+      "destination": "licenses/compiler-runtimes/llvm-23.1.7/libunwind/LICENSE.TXT",
+      "sha256": "b5efebcaca80879234098e52d1725e6d9eb8fb96a19fce625d39184b705f7b6d",
+      "upstream": "https://raw.githubusercontent.com/llvm/llvm-project/6532c21545b74e8dbc62183785d397da73e2442e/libunwind/LICENSE.TXT"
+    },
+    {
+      "input": "compiler-runtimes/llvm-23.1.7/compiler-rt/LICENSE.TXT",
+      "destination": "licenses/compiler-runtimes/llvm-23.1.7/compiler-rt/LICENSE.TXT",
+      "sha256": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d",
+      "upstream": "https://raw.githubusercontent.com/llvm/llvm-project/6532c21545b74e8dbc62183785d397da73e2442e/compiler-rt/LICENSE.TXT"
+    },
+    {
+      "input": "compiler-runtimes/mingw-w64-15.0.0alpha/COPYING.MinGW-w64-runtime.txt",
+      "destination": "licenses/compiler-runtimes/mingw-w64-15.0.0alpha/COPYING.MinGW-w64-runtime.txt",
+      "sha256": "1db8da07b436c68833c0673ffee3d9fcb2526047f3820b81661865dfedc79a1f",
+      "copied_from": "llvm-mingw-20261202-ucrt-x86_64/x86_64-w64-mingw32/share/mingw32/COPYING.MinGW-w64-runtime.txt",
+      "evidence": "compiler-runtimes"
+    },
+    {
+      "input": "compiler-runtimes/mingw-w64-15.0.0alpha/COPYING.winpthreads.txt",
+      "destination": "licenses/compiler-runtimes/mingw-w64-15.0.0alpha/COPYING.winpthreads.txt",
+      "sha256": "63263614cdd29f2f93cba85e992f041b31f9fc7b4033692f31269489a8a1b177",
+      "copied_from": "llvm-mingw-20261202-ucrt-x86_64/x86_64-w64-mingw32/share/mingw32/COPYING.winpthreads.txt",
+      "evidence": "compiler-runtimes"
+    }
+  ]
+}

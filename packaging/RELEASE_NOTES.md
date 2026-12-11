@@ -29,3 +29,11 @@ The application source ZIP corresponds to this release's tagged commit.
 The third-party-sources ZIP supplies the matching dependency source archives;
 dependency licenses and exact source URLs/hashes are also inside the Windows
 package. `SHA256SUMS.txt` lists the release archives' SHA-256 checksums.
+
+## Verification
+
+The Windows package is checked with Python and external Qt paths removed.
+Checks cover six languages, persistent settings, both window layouts, synthetic
+board calibration and all twelve modes using a separately installed Stockfish.
+OpenCV is rebuilt without Intel IPP or video backends; its build recipe and
+dependency notices are included with the corresponding source.

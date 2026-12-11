@@ -1,15 +1,17 @@
 # made by stk developer
 # Python / PyInstaller 6.22.3 / Windows x64 release specification.
 from pathlib import Path
+import os
 from PyInstaller.utils.hooks import collect_data_files
 
 root = Path(SPECPATH).parent
+custom_opencv = os.environ.get("CHESS_ASSIST_OPENCV_DIR")
 resources = collect_data_files("chessbot", includes=["locales/*.json"])
 resources += [(str(root / name), ".") for name in ("LICENSE", "NOTICE", "AUTHORS.md")]
 
 analysis = Analysis(
     [str(root / "main.py")],
-    pathex=[str(root)],
+    pathex=([custom_opencv] if custom_opencv else []) + [str(root)],
     binaries=[],
     datas=resources,
     hiddenimports=["pynput.keyboard._win32", "pynput.mouse._win32"],
@@ -24,7 +26,8 @@ analysis = Analysis(
 # The app reads still images only; omitting this unused video backend also
 # avoids redistributing OpenCV's separately licensed FFmpeg runtime.
 analysis.binaries = [entry for entry in analysis.binaries
-                     if not Path(entry[0]).name.lower().startswith("opencv_videoio_ffmpeg")]
+                     if not Path(entry[0]).name.lower().startswith("opencv_videoio_ffmpeg")
+                     and Path(entry[0]).name.lower() != "opengl32sw.dll"]
 archive = PYZ(analysis.pure)
 executable = EXE(
     archive,

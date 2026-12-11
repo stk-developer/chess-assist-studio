@@ -11,6 +11,7 @@ import concurrent.futures
 import hashlib
 import importlib.metadata as metadata
 import json
+import os
 import platform
 import re
 import shutil
@@ -81,6 +82,34 @@ def source_record(distribution: metadata.Distribution) -> dict:
     cache.parent.mkdir(parents=True, exist_ok=True)
     cache.write_text(json.dumps(record, indent=2) + "\n", "utf-8")
     return record
+
+
+def check_frozen_inventory(distributions: list[metadata.Distribution]) -> None:
+    """Do not silently omit optional libraries discovered by PyInstaller."""
+    inventory = BUILD / "pyinstaller" / "ChessAssistStudio" / "Analysis-00.toc"
+    if not inventory.is_file():
+        raise RuntimeError("PyInstaller's module inventory is missing.")
+    analysis = ast.literal_eval(inventory.read_text("utf-8"))
+    module_roots = set()
+
+    def inspect(item):
+        if not isinstance(item, (tuple, list)):
+            return
+        if (len(item) >= 3 and isinstance(item[0], str) and
+                isinstance(item[1], str) and item[2] in ("PYMODULE", "PYSOURCE")):
+            module_roots.add(item[0].split(".")[0])
+        for child in item:
+            if isinstance(child, (tuple, list)):
+                inspect(child)
+
+    inspect(analysis)
+    module_distributions = metadata.packages_distributions()
+    pinned = {canonicalize_name(item.metadata["Name"]) for item in distributions}
+    actual = {canonicalize_name(name) for module in module_roots
+              for name in module_distributions.get(module, [])}
+    missing = sorted(actual - pinned)
+    if missing:
+        raise RuntimeError("Pin and license these additional frozen packages: " + ", ".join(missing))
 
 
 def qt_sources() -> list[dict]:
@@ -158,7 +187,7 @@ def copy_licenses(distributions: list[metadata.Distribution]) -> None:
                         shutil.copyfileobj(content, stream)
 
 
-def write_notices(records: list[dict], qt_archives: list[dict]) -> None:
+def write_notices(records: list[dict], qt_archives: list[dict], native_archives: list[dict]) -> None:
     tag = "v" + version()
     lines = ["# Third-party licenses and corresponding source", "", "made by stk developer", "",
              f"This inventory accompanies Chess Assist Studio {tag} for Windows x64.",
@@ -170,14 +199,23 @@ def write_notices(records: list[dict], qt_archives: list[dict]) -> None:
              f"Application source: https://github.com/stk-developer/chess-assist-studio/tree/{tag}",
              f"Release source archives: https://github.com/stk-developer/chess-assist-studio/releases/tag/{tag}", "",
              "The release's third-party-sources ZIP mirrors the exact upstream archives below.",
-             "Each archive is verified against its published SHA-256 before packaging.",
+             "Every source input is verified against its pinned SHA-256 before packaging.",
+             "NATIVE-SOURCES.json distinguishes published checksums from locally measured content pins.",
              "The application source ZIP includes BUILDING.md, the PyInstaller specification,",
              "the exact dependency pins, and scripts for rebuilding against modified libraries.",
-             "No third-party source patches are applied by this project.", "",
+             "OpenCV has a one-line standard <iterator> header compatibility patch for LLVM libc++.",
+             "The patch is included in application source at packaging/opencv-llvm-iterator.patch.",
+             "Other upstream dependency sources are unmodified by this project.", "",
              "Qt DLLs and plugins are dynamically loaded from `_internal/PyQt6/Qt6/`.",
              "You may replace them with compatible modified builds, or rebuild the application.",
              "pynput source is mirrored as well; replace/install the modified package and rebuild.",
+             "OpenCV is rebuilt from the pinned source with tools/build_opencv.py.",
+             "The core, imgproc, imgcodecs, geometry/flann dependencies and Python bindings are included.",
+             "Intel IPP, video backends and optional external fonts are disabled.",
+             "The installed Python loader uses relative paths so the ZIP is portable.",
+             "The exact compiler, source hash and configuration are in OPENCV-BUILD.json.",
              "OpenCV's unused FFmpeg video DLL is excluded; still-image processing remains included.",
+             "Qt's optional Mesa software renderer opengl32sw.dll is excluded.",
              "Stockfish is not bundled. It is downloaded separately from its official release.", "",
              "CPython " + platform.python_version() + ": https://www.python.org/ftp/python/" +
              platform.python_version() + "/Python-" + platform.python_version() + ".tar.xz", ""]
@@ -190,6 +228,12 @@ def write_notices(records: list[dict], qt_archives: list[dict]) -> None:
     lines += ["## Qt source modules", ""]
     for archive in qt_archives:
         lines += [f"Source: {archive['url']}", f"SHA-256: `{archive['sha256']}`", ""]
+    lines += ["## Native library sources and build recipes", ""]
+    for archive in native_archives:
+        lines += [f"### {archive['component']} {archive.get('version', '')}", "",
+                  f"Source: {archive['url']}", f"SHA-256: `{archive['sha256']}`", ""]
+        if archive.get("build_recipe"):
+            lines += ["Build recipe: " + str(archive["build_recipe"]), ""]
     (APP / "THIRD_PARTY_NOTICES.md").write_text("\n".join(lines), "utf-8")
 
 
@@ -214,25 +258,57 @@ def main() -> int:
         parser.error("Build this release on 64-bit Windows.")
     BUILD.mkdir(parents=True, exist_ok=True)
     distributions = installed_packages()
-    if not args.skip_build:
-        subprocess.run([sys.executable, "-m", "PyInstaller", "--noconfirm", "--clean",
-                        "--distpath", str(DIST), "--workpath", str(BUILD / "pyinstaller"),
-                        str(ROOT / "packaging" / "ChessAssistStudio.spec")], cwd=ROOT, check=True)
-    if not (APP / "ChessAssistStudio.exe").is_file():
-        raise RuntimeError("The built Windows EXE was not found.")
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
         records = list(pool.map(source_record, distributions))
     qt_archives = qt_sources()
-    archives = [item for record in records for item in record["source_archives"]] + qt_archives
+    from native_sources import records as native_records
+    native_archives = native_records()
+    archives = [item for record in records for item in record["source_archives"]] + qt_archives + native_archives
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
         list(pool.map(download_source, archives))
+    from build_opencv import build as build_opencv
+    custom_opencv = build_opencv()
+    if not args.skip_build:
+        environment = os.environ.copy()
+        environment["CHESS_ASSIST_OPENCV_DIR"] = str(custom_opencv)
+        environment["PYTHONPATH"] = os.pathsep.join(
+            [str(custom_opencv), str(ROOT), environment.get("PYTHONPATH", "")])
+        subprocess.run([sys.executable, "-m", "PyInstaller", "--noconfirm", "--clean",
+                        "--distpath", str(DIST), "--workpath", str(BUILD / "pyinstaller"),
+                        str(ROOT / "packaging" / "ChessAssistStudio.spec")], cwd=ROOT,
+                       env=environment, check=True)
+    if not (APP / "ChessAssistStudio.exe").is_file():
+        raise RuntimeError("The built Windows EXE was not found.")
+    check_frozen_inventory(distributions)
+    opencv_build = json.loads((custom_opencv / "OPENCV-BUILD.json").read_text("utf-8"))
+    extensions = list((APP / "_internal").rglob("cv2*.pyd"))
+    if len(extensions) != 1 or sha256(extensions[0]) != opencv_build["extension_sha256"]:
+        raise RuntimeError("The EXE folder must contain the verified IPP-free OpenCV extension.")
+    if not opencv_build.get("relocatable_python_loader"):
+        raise RuntimeError("OpenCV's Python loader must use portable relative paths.")
+    for relative, expected in opencv_build["loader_files_sha256"].items():
+        if sha256(APP / "_internal" / relative) != expected:
+            raise RuntimeError("The frozen OpenCV loader differs from the portable build: " + relative)
+    from build_opencv import TOOLS as opencv_tools
+    opencv_build["flags"] = [flag.replace(opencv_tools.as_posix(), "<BUILD_TOOLS>")
+                             .replace(ROOT.as_posix(), "<SOURCE_ROOT>")
+                             .replace(Path(sys.base_prefix).as_posix(), "<PYTHON_ROOT>")
+                             for flag in opencv_build["flags"]]
+    (APP / "OPENCV-BUILD.json").write_text(json.dumps(opencv_build, indent=2) + "\n", "utf-8")
+    shutil.copy2(ROOT / "packaging/native-sources.json", APP / "NATIVE-SOURCES.json")
     for name in ("LICENSE", "NOTICE", "AUTHORS.md", "BUILDING.md", "requirements-build.txt"):
         shutil.copy2(ROOT / name, APP / name)
     shutil.copy2(ROOT / "packaging" / "WINDOWS-README.txt", APP / "README.txt")
     copy_licenses(distributions)
-    write_notices(records, qt_archives)
+    from release_licenses import collect_extra_licenses
+    collect_extra_licenses(APP, BUILD / "sources")
+    write_notices(records, qt_archives, native_archives)
+    from PyQt6.QtCore import QT_VERSION_STR, PYQT_VERSION_STR, qVersion
     inventory = {"application_version": version(), "python_version": platform.python_version(),
                  "architecture": "windows-x64", "packages": records, "qt_sources": qt_archives,
+                 "qt_versions": {"runtime": qVersion(), "pyqt": PYQT_VERSION_STR,
+                                 "pyqt_compile_time_qt": QT_VERSION_STR},
+                 "native_sources": native_archives, "opencv_build": opencv_build,
                  "native_files": sorted(path.relative_to(APP).as_posix() for path in APP.rglob("*")
                                         if path.suffix.lower() in (".dll", ".pyd"))}
     (APP / "BUILD-INFO.json").write_text(json.dumps(inventory, indent=2) + "\n", "utf-8")
@@ -243,13 +319,19 @@ def main() -> int:
             raise RuntimeError("Private runtime content entered the bundle: " + str(relative))
         if path.name.lower().startswith("opencv_videoio_ffmpeg"):
             raise RuntimeError("Unused FFmpeg runtime was not excluded.")
+        if path.name.lower() == "opengl32sw.dll":
+            raise RuntimeError("Optional Mesa software renderer was not excluded.")
     prefix = "Chess-Assist-Studio-v" + version()
     make_archive(RELEASES / (prefix + "-windows-x64.zip"),
                  [(path, "ChessAssistStudio/" + path.relative_to(APP).as_posix())
                   for path in APP.rglob("*") if path.is_file()])
     source_files = [(BUILD / "sources" / record["filename"], record["filename"]) for record in archives]
     source_files += [(APP / "THIRD_PARTY_NOTICES.md", "THIRD_PARTY_NOTICES.md"),
-                     (APP / "BUILD-INFO.json", "BUILD-INFO.json")]
+                     (APP / "BUILD-INFO.json", "BUILD-INFO.json"),
+                     (APP / "NATIVE-SOURCES.json", "NATIVE-SOURCES.json"),
+                     (APP / "OPENCV-BUILD.json", "OPENCV-BUILD.json"),
+                     (ROOT / "packaging/opencv-llvm-iterator.patch", "opencv-llvm-iterator.patch"),
+                     (ROOT / "tools/build_opencv.py", "build_opencv.py")]
     make_archive(RELEASES / (prefix + "-third-party-sources.zip"), source_files, compress=False)
     return 0
 

@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 import traceback
 from pathlib import Path
@@ -93,6 +94,27 @@ def run(app, report_path: Path) -> int:
         finally:
             reopened.close()
             app.processEvents()
+        import cv2
+        from .boardutil import placement_from_board
+        from .selftest import render_screen
+        from .vision import create_profile
+        image_board = chess.Board()
+        image, corners = render_screen(image_board)
+        profile, calibration = create_profile("release_smoke", image, corners, "white",
+                                              log=lambda _: None)
+        assert calibration["ok"], calibration
+        assert profile.read_image(image).chars == placement_from_board(image_board)
+        build_information = cv2.getBuildInformation()
+        extension_path = Path(getattr(cv2, "_native", cv2).__file__).resolve()
+        if report["frozen"]:
+            assert extension_path.is_relative_to(Path(sys._MEIPASS).resolve()), extension_path
+            assert re.search(r"^\s*Intel IPP:\s+NO\s*$", build_information, re.MULTILINE)
+            assert not any(name in build_information.lower() for name in ("ippicv", "ippiw", "ipphal"))
+        report["image_processing"] = {"opencv_version": cv2.__version__,
+                                      "extension_path": str(extension_path),
+                                      "calibration_and_png_roundtrip": True,
+                                      "intel_ipp": not bool(re.search(
+                                          r"^\s*Intel IPP:\s+NO\s*$", build_information, re.MULTILINE))}
         engine_path = os.environ.get("CHESS_ASSIST_SMOKE_ENGINE")
         if engine_path:
             from .engine import Stockfish

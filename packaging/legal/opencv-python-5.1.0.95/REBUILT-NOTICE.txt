@@ -1,0 +1,24 @@
+OpenCV 5.1.0 / opencv-python 5.1.0.95 -- custom release build
+
+This package uses the rebuilt OpenCV library, not the original PyPI binary.
+The original wheel's generic LICENSE-3RD-PARTY.txt describes components that
+are not included in this custom build. It is replaced here by authentic
+notices from the exact cached OpenCV source tree, preserving source paths.
+
+Built modules: core, imgproc, imgcodecs, python3, geometry, flann.
+Enabled bundled libraries: HarfBuzz, PNG, zlib, libjpeg-turbo.
+Embedded default font: Rubik (modules/imgproc/fonts/Rubik_OFL.txt).
+Other source attributions, including FLANN and SoftFloat, are preserved.
+
+The following components are disabled and are not distributed as part of
+this rebuilt OpenCV library: Intel IPP, IPP IW, FFmpeg, ITT, OpenCL, LAPACK,
+TIFF, AVIF, WebP, OpenEXR, the optional Unicode font (UNIFONT), and the
+optional italic font (ITALICFONT). This statement applies to OpenCV only;
+other bundled packages may independently use some of these libraries.
+
+This software is based in part on the work of the Independent JPEG Group.
+
+OpenCV copyright notices and its Apache License 2.0 are in opencv/COPYRIGHT
+and opencv/LICENSE. Source-header notices are preserved verbatim in each
+collected component's SOURCE_NOTICES.txt. The project's native-source
+manifest supplies the corresponding source and custom build configuration.

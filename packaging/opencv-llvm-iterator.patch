@@ -1,0 +1,10 @@
+--- a/modules/python/src2/cv2.cpp
++++ b/modules/python/src2/cv2.cpp
+@@ -11,6 +11,7 @@
+ #endif
+ 
+ #include "cv2.hpp"
++#include <iterator>
+ 
+ #include "opencv2/opencv_modules.hpp"
+ #include "opencv2/core.hpp"
